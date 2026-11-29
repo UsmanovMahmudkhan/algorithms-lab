@@ -4,11 +4,19 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class BasicDfs {
     public static void main(String[] args) {
         Map<String,List<String>>graph=new HashMap<>();
+
         Map<String,Colors>colors=new HashMap<>();
+
+        Map<String,Integer>discoveryTime=new HashMap<>();
+
+        Map<String,Integer>finishTime=new HashMap<>();
+
+        AtomicInteger time =new AtomicInteger(0);
 
         String[]vertices={"A","B","C","D"};
 
@@ -22,13 +30,22 @@ public class BasicDfs {
         addEdge("B","D",graph);
         addEdge("C","D",graph);
 
-        dfs("A",graph,colors);
+        dfs("A",graph,colors,discoveryTime,finishTime,time);
+
+        System.out.println(discoveryTime);
+
+        System.out.println(finishTime);
 
     }
 
     static void dfs(String vertex,
                     Map<String,List<String>>graph,
-                    Map<String,Colors>colors){
+                    Map<String,Colors>colors,
+                    Map<String,Integer>discoveryTime,
+                    Map<String,Integer>finishTime,
+                    AtomicInteger startTime){
+
+        discoveryTime.put(vertex, startTime.addAndGet(1));
         colors.put(vertex,Colors.GREY);
 
         System.out.println(vertex);
@@ -36,11 +53,13 @@ public class BasicDfs {
 
         for(String neighbors:graph.get(vertex)){
             if(colors.get(neighbors).equals(Colors.WHITE)){
-                dfs(neighbors,graph,colors);
+                dfs(neighbors,graph,colors,discoveryTime,finishTime,startTime);
             }
         }
         System.out.println("Marking as black: "+vertex);
         colors.put(vertex,Colors.BLACK);
+        finishTime.put(vertex,startTime.addAndGet(1));
+
     }
 
 
