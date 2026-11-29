@@ -8,6 +8,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 public class BasicDfs {
     public static void main(String[] args) {
+
         Map<String,List<String>>graph=new HashMap<>();
 
         Map<String,Colors>colors=new HashMap<>();
@@ -15,6 +16,8 @@ public class BasicDfs {
         Map<String,Integer>discoveryTime=new HashMap<>();
 
         Map<String,Integer>finishTime=new HashMap<>();
+
+        Map<String,String>parent=new HashMap<>();
 
         AtomicInteger time =new AtomicInteger(0);
 
@@ -30,11 +33,13 @@ public class BasicDfs {
         addEdge("B","D",graph);
         addEdge("C","D",graph);
 
-        dfs("A",graph,colors,discoveryTime,finishTime,time);
+        dfs("A",graph,colors,discoveryTime,finishTime,parent,time);
 
         System.out.println(discoveryTime);
 
         System.out.println(finishTime);
+
+        System.out.println(parent);
 
     }
 
@@ -43,6 +48,7 @@ public class BasicDfs {
                     Map<String,Colors>colors,
                     Map<String,Integer>discoveryTime,
                     Map<String,Integer>finishTime,
+                    Map<String,String>parent,
                     AtomicInteger startTime){
 
         discoveryTime.put(vertex, startTime.addAndGet(1));
@@ -53,7 +59,8 @@ public class BasicDfs {
 
         for(String neighbors:graph.get(vertex)){
             if(colors.get(neighbors).equals(Colors.WHITE)){
-                dfs(neighbors,graph,colors,discoveryTime,finishTime,startTime);
+                parent.put(neighbors,vertex);
+                dfs(neighbors,graph,colors,discoveryTime,finishTime,parent,startTime);
             }
         }
         System.out.println("Marking as black: "+vertex);
