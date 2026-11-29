@@ -5,6 +5,7 @@ import java.util.*;
 public class BFS {
     public static void main(String[] args) {
         ArrayList<ArrayList<Integer>>graph=new ArrayList<>();
+
         for(int i=0;i<5;i++){
             graph.add(new ArrayList<>());
         }
@@ -14,9 +15,9 @@ public class BFS {
         addNode(graph,1,3);
         addNode(graph,1,4);
 
-        distance(graph,0,4,5);
+       // distance(graph,0,4,5);
 
-       // bfs(graph,0);
+        bfs(graph,0);
 
 
 
