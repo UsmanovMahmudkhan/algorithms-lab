@@ -1,5 +1,9 @@
 package org.mahmudkhon.CampusReservationSystem;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
+
 public class Campus {
     public static void main(String[] args) {
 
@@ -15,7 +19,7 @@ public class Campus {
 
         ReservationService service=new ReservationService();
         service.addReservation(r1);
-        service.addReservation(r2);
+       // service.addReservation(r2);
 
         System.out.println(service.all.size());
 
@@ -24,5 +28,24 @@ public class Campus {
         System.out.println(service.cancelReservation("R001"));
 
         System.out.println(service.all.size());
+
+        Set<Integer> set=new HashSet<>();
+
+        set.add(1);
+        set.add(1);
+        set.add(1);
+        System.out.println(set);
+        int[] arr={1,1,1,2,2,3,3,4};
+
+        System.out.println(arr.length);
+
+        System.out.println(set.size());
+
+        for(int i=0;i< arr.length;i++){
+            set.add(arr[i]);
+        }
+
+        System.out.println(set);
+
     }
 }
